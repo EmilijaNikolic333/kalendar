@@ -46,10 +46,6 @@ export default function App() {
         </div>
       </div>
 
-      <header className="hero">
-        <h1>Obaveze</h1>
-      </header>
-
       {error && <div className="notice">{error}</div>}
 
       <div className="layout">

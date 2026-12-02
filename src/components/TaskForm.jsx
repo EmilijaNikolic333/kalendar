@@ -3,13 +3,16 @@ import { useEffect, useRef, useState } from "react";
 // 24-časovni format (00–23), nezavisno od jezika pregledača
 const HOURS = Array.from({ length: 24 }, (_, i) => String(i).padStart(2, "0"));
 const MINUTES = Array.from({ length: 12 }, (_, i) => String(i * 5).padStart(2, "0"));
+// Podrazumevano vreme nove obaveze
+const DEFAULT_HOUR = "12";
+const DEFAULT_MINUTE = "00";
 
 export default function TaskForm({ onAdd, preset }) {
   const [text, setText] = useState("");
   const [date, setDate] = useState("");
-  const [hour, setHour] = useState("");
-  const [minute, setMinute] = useState("00");
-  const time = hour ? `${hour}:${minute}` : "";
+  const [hour, setHour] = useState(DEFAULT_HOUR);
+  const [minute, setMinute] = useState(DEFAULT_MINUTE);
+  const time = `${hour}:${minute}`;
   const textRef = useRef(null);
 
   // Kad se iz dijaloga klikne "Dodaj obavezu za ovaj dan"
@@ -23,12 +26,12 @@ export default function TaskForm({ onAdd, preset }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     const trimmed = text.trim();
-    if (!trimmed || !date || !time) return;
+    if (!trimmed || !date) return;
     onAdd({ text: trimmed, date, time });
     setText("");
     setDate("");
-    setHour("");
-    setMinute("00");
+    setHour(DEFAULT_HOUR);
+    setMinute(DEFAULT_MINUTE);
   };
 
   return (
@@ -53,8 +56,7 @@ export default function TaskForm({ onAdd, preset }) {
           <label>
             Vreme
             <div className="time-pick">
-              <select required value={hour} onChange={(e) => setHour(e.target.value)} aria-label="Sat">
-                <option value="" disabled>--</option>
+              <select value={hour} onChange={(e) => setHour(e.target.value)} aria-label="Sat">
                 {HOURS.map((h) => <option key={h} value={h}>{h}</option>)}
               </select>
               <span>:</span>

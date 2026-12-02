@@ -164,10 +164,10 @@ input, textarea, select {
   background: var(--lilac-bg); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; width: 100%;
 }
 .time-pick { display: flex; align-items: center; gap: 6px; color: var(--text); }
-.time-pick select { cursor: pointer; }
+.time-pick select { cursor: pointer; flex: 1; min-width: 0; }
 input:focus, textarea:focus, select:focus { outline: none; border-color: var(--lilac); box-shadow: 0 0 0 3px rgba(183, 104, 220, .2); }
 textarea { resize: vertical; min-height: 76px; }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.row { display: grid; grid-template-columns: 1fr; gap: 12px; }
 
 .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .item { border-radius: 16px; padding: 10px 14px; background: var(--lilac-bg); position: relative; }

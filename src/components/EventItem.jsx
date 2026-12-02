@@ -2,9 +2,12 @@ import { formatDate } from "../utils/dates.js";
 
 // Jedna stavka u listi ("Sledeće" i dijalog za dan)
 export default function EventItem({ ev, showDate, onToggle, onDelete }) {
-  const when =
-    (showDate ? formatDate(ev.date) + " · " : "") +
-    (ev.type === "lecture" ? `${ev.time}–${ev.end} · ${ev.room}` : ev.time);
+  let time = ev.time;
+  if (ev.type === "lecture") time = `${ev.time}–${ev.end} · ${ev.room}`;
+  if (ev.type === "fon") time = ev.range ?? "ceo dan";
+  // višednevna aktivnost u listi "Sledeće" već ima raspon datuma
+  const date = showDate && !(ev.type === "fon" && ev.range) ? formatDate(ev.date) + " · " : "";
+  const when = date + time;
   const cls = ev.type === "task" ? "task" + (ev.done ? " done" : "") : ev.type;
 
   return (

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { LECTURES } from "./data/lectures.js";
 import { ACTIVITIES } from "./data/activities.js";
+import { FON_EVENTS } from "./data/fonCalendar.js";
 import { useTasks } from "./hooks/useTasks.js";
 import { useAuth } from "./hooks/useAuth.js";
 import LoginBox from "./components/LoginBox.jsx";
@@ -9,8 +10,8 @@ import TaskForm from "./components/TaskForm.jsx";
 import Upcoming from "./components/Upcoming.jsx";
 import DayDialog from "./components/DayDialog.jsx";
 
-// Stalni termini iz koda (predavanja + nedeljne aktivnosti)
-const FIXED = [...LECTURES, ...ACTIVITIES];
+// Stalni termini iz koda (predavanja, nedeljne aktivnosti i FON kalendar)
+const FIXED = [...LECTURES, ...ACTIVITIES, ...FON_EVENTS];
 
 export default function App() {
   const { tasks, addTask, toggleTask, deleteTask, error } = useTasks();

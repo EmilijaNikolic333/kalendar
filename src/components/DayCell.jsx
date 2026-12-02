@@ -3,14 +3,15 @@ const MAX_SHOWN = 3;
 
 function eventClass(ev) {
   if (ev.type === "lecture") return ev.cancelled ? "cancelled" : "lecture";
-  if (ev.type === "activity") return "activity";
+  if (ev.type === "activity" || ev.type === "fon") return ev.type;
   return "task" + (ev.done ? " done" : "");
 }
 
 function eventTitle(ev) {
-  return ev.type === "lecture"
-    ? `${ev.text}\n${ev.time}–${ev.end}, ${ev.room}${ev.cancelled ? "\nOTKAZANO" : ""}`
-    : `${ev.text}\n${ev.time}`;
+  if (ev.type === "lecture")
+    return `${ev.text}\n${ev.time}–${ev.end}, ${ev.room}${ev.cancelled ? "\nOTKAZANO" : ""}`;
+  if (ev.type === "fon") return `${ev.text}\n${ev.range ?? "ceo dan"}`;
+  return `${ev.text}\n${ev.time}`;
 }
 
 export default function DayCell({ day, events, isOtherMonth, isToday, onClick }) {
@@ -22,12 +23,13 @@ export default function DayCell({ day, events, isOtherMonth, isToday, onClick })
     <div className={className} onClick={onClick}>
       <div className="day-head">
         <div className="num">{day}</div>
-        {active > 0 && (
-          <span className={"count" + (active >= 3 ? " busy" : "")} title={`${active} stavki`}>
-            {active}
-          </span>
-        )}
       </div>
+
+      {active > 0 && (
+        <span className={"count" + (active >= 3 ? " busy" : "")} title={`${active} stavki`}>
+          {active}
+        </span>
+      )}
 
       {events.slice(0, MAX_SHOWN).map((ev) => (
         <div key={ev.id} className={"ev " + eventClass(ev)} title={eventTitle(ev)}>
@@ -38,7 +40,7 @@ export default function DayCell({ day, events, isOtherMonth, isToday, onClick })
             </>
           ) : (
             <>
-              <span className="t">{ev.time}</span>
+              {ev.time && <span className="t">{ev.time}</span>}
               <span className="x">{ev.text}</span>
             </>
           )}

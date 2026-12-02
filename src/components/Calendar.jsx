@@ -46,6 +46,7 @@ export default function Calendar({ view, setView, lectures, tasks, onDayClick })
         <span className="l1">Predavanje</span>
         <span className="l2">Moja obaveza</span>
         <span className="l4">Trening / ples</span>
+        <span className="l5">FON kalendar</span>
         <span className="l3">Otkazano</span>
       </div>
     </section>

@@ -7,9 +7,12 @@ export default function Upcoming({ lectures, tasks, onToggle, onDelete }) {
   const now = new Date();
   const nowKey = `${toIso(now)} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
 
+  const seenGroups = new Set();
   const items = [...lectures.filter((l) => !l.cancelled), ...tasks.filter((t) => !t.done)]
-    .filter((e) => `${e.date} ${e.type === "lecture" ? e.end : e.time}` >= nowKey)
+    .filter((e) => `${e.date} ${e.end ?? e.time}` >= nowKey)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+    // višednevna aktivnost se prikazuje samo jednom
+    .filter((e) => !e.group || (!seenGroups.has(e.group) && seenGroups.add(e.group)))
     .slice(0, MAX_ITEMS);
 
   return (

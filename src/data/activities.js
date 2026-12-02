@@ -7,7 +7,7 @@ import { toIso } from "../utils/dates.js";
 //   time – vreme početka
 const WEEKLY = [
   { text: "Trening", days: [2, 0], time: "20:30" },
-  { text: "Ples", days: [6], time: "20:00" },
+  { text: "Ples", days: [4], time: "21:00" },
 ];
 
 // Period za koji se termini prikazuju
